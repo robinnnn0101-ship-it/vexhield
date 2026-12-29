@@ -4,7 +4,7 @@
 
 Camera. Microphone. Files. Background processes. Network. Suspicious activity you didn't know about.
 
-Local-first. No data leaves your machine. Built for the Vexlore ecosystem.
+Local-first. No data leaves your machine. Built for the Vex ecosystem.
 
 ## What it does
 
