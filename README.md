@@ -6,6 +6,8 @@ Camera. Microphone. Files. Background processes. Network. Suspicious activity yo
 
 Local-first. No data leaves your machine. Built for the Vex ecosystem.
 
+**Live site:** [https://robinnnn0101-ship-it.github.io/vexhield/](https://robinnnn0101-ship-it.github.io/vexhield/) (enable Pages if needed — see below)
+
 ## What it does
 
 - Detects running AI apps & agents (ChatGPT, Claude, Cursor, Ollama, LM Studio, Copilot, local models, etc.)
@@ -34,6 +36,19 @@ Live watch:
 ```bash
 python vexhield.py watch
 ```
+
+## GitHub Pages
+
+Site files are in `/docs`. To publish:
+
+1. Repo → Settings → Pages
+2. Source: Deploy from a branch
+3. Branch: `main` / `/docs`
+4. Save
+
+Page will be at: https://robinnnn0101-ship-it.github.io/vexhield/
+
+The site includes a working report viewer — drop any `report.json` from the scanner and it renders the results.
 
 ## Phone support
 
