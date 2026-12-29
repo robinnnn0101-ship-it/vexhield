@@ -1,0 +1,23 @@
+{
+  "processes": [
+    {"name": "chatgpt", "aliases": ["ChatGPT", "openai", "chatgpt.exe"], "risk": "high", "notes": "Desktop ChatGPT app"},
+    {"name": "claude", "aliases": ["Claude", "anthropic", "claude.exe"], "risk": "high"},
+    {"name": "cursor", "aliases": ["Cursor", "cursor.exe", "Cursor.exe"], "risk": "medium"},
+    {"name": "code", "aliases": ["Code", "code.exe", "VS Code"], "risk": "medium", "notes": "If Copilot/AI extensions active"},
+    {"name": "ollama", "aliases": ["ollama", "ollama.exe"], "risk": "medium"},
+    {"name": "lmstudio", "aliases": ["LM Studio", "lm-studio", "LMStudio.exe"], "risk": "medium"},
+    {"name": "anythingllm", "aliases": ["AnythingLLM"], "risk": "medium"},
+    {"name": "jan", "aliases": ["Jan", "jan.exe"], "risk": "medium"},
+    {"name": "openwebui", "aliases": ["open-webui"], "risk": "low"},
+    {"name": "comfyui", "aliases": ["ComfyUI"], "risk": "low"},
+    {"name": "stable-diffusion", "aliases": ["stable-diffusion-webui"], "risk": "low"},
+    {"name": "python", "aliases": ["python.exe", "python3"], "risk": "variable", "notes": "Check command line for AI libs"},
+    {"name": "node", "aliases": ["node.exe"], "risk": "variable"}
+  ],
+  "keywords": ["openai", "anthropic", "claude", "gpt", "llama", "ollama", "copilot", "gemini", "grok", "perplexity", "ai-agent", "langchain", "autogen", "crewai"],
+  "sensitive_access": {
+    "camera": ["camera", "webcam", "videoinput"],
+    "mic": ["microphone", "audioinput", "wasapi"],
+    "files": ["Documents", "Desktop", "Downloads", ".ssh", ".aws", ".env", "credentials"]
+  }
+}
