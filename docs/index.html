@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VexShield — AI App Access Auditor</title>
+<style>
+:root { --bg:#05060B; --card:#0f1117; --border:#1e2330; --cyan:#22D3EE; --mint:#34D399; --text:#e6e8ee; --muted:#8b92a5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+header { padding:40px 20px 20px; text-align:center; border-bottom:1px solid var(--border); }
+h1 { margin:0; font-size:2.4rem; color:var(--cyan); letter-spacing:-0.5px; }
+.tag { color:var(--mint); font-weight:600; margin-top:8px; }
+main { max-width:900px; margin:0 auto; padding:30px 20px 60px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; margin:18px 0; }
+h2 { margin-top:0; color:var(--cyan); font-size:1.4rem; }
+code, pre { background:#151820; padding:2px 6px; border-radius:4px; font-size:0.92em; }
+pre { padding:14px; overflow-x:auto; border:1px solid var(--border); }
+a { color:var(--cyan); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.btn { display:inline-block; background:var(--cyan); color:#05060B; font-weight:700; padding:10px 18px; border-radius:8px; margin:6px 4px; }
+.btn.secondary { background:transparent; color:var(--cyan); border:1px solid var(--cyan); }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { color:var(--muted); font-weight:500; }
+.risk-high { color:#ff6b6b; font-weight:600; }
+.risk-medium { color:#ffd93d; }
+#report-view { display:none; }
+input[type=file] { margin:10px 0; }
+footer { text-align:center; padding:20px; color:var(--muted); font-size:0.9rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <h1>VexShield</h1>
+  <div class="tag">One scan. See what every AI app can actually reach.</div>
+  <p style="color:var(--muted);max-width:640px;margin:12px auto 0;">Camera · Mic · Files · Background processes · Network · Suspicious access. Local-first. Nothing leaves your machine.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Quick Start</h2>
+    <pre>git clone https://github.com/robinnnn0101-ship-it/vexhield.git
+cd vexhield
+pip install -r requirements.txt
+python vexhield.py scan</pre>
+    <p>Save a report to load here:</p>
+    <pre>python vexhield.py scan --save report.json</pre>
+    <a class="btn" href="https://github.com/robinnnn0101-ship-it/vexhield" target="_blank">View on GitHub</a>
+    <a class="btn secondary" href="https://github.com/robinnnn0101-ship-it/vexhield/archive/refs/heads/main.zip" target="_blank">Download ZIP</a>
+  </div>
+
+  <div class="card">
+    <h2>Load Your Scan Report</h2>
+    <p>Run the scanner locally, then drop the JSON report here to view it.</p>
+    <input type="file" id="reportFile" accept=".json">
+    <div id="report-view">
+      <h3>Scan Results</h3>
+      <div id="summary"></div>
+      <table id="results"><thead><tr><th>PID</th><th>Name</th><th>Risk</th><th>Files</th><th>Net</th><th>Sensitive</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What it detects</h2>
+    <ul>
+      <li>ChatGPT, Claude, Cursor, Ollama, LM Studio, Copilot, local models, AI agents</li>
+      <li>Open files and sensitive paths (.ssh, .aws, Documents, .env, credentials)</li>
+      <li>Active network connections</li>
+      <li>Camera / mic access indicators</li>
+      <li>Risk scoring + live watch mode</li>
+    </ul>
+  </div>
+</main>
+<footer>
+  VexShield · Local AI access auditor · <a href="https://github.com/robinnnn0101-ship-it/vexhield">GitHub</a>
+</footer>
+<script>
+document.getElementById('reportFile').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const report = JSON.parse(ev.target.result);
+      renderReport(report);
+    } catch (err) {
+      alert('Invalid report JSON');
+    }
+  };
+  reader.readAsText(file);
+});
+
+function renderReport(report) {
+  document.getElementById('report-view').style.display = 'block';
+  const s = report.risk_summary || {};
+  document.getElementById('summary').innerHTML =
+    `<p><strong>Platform:</strong> ${report.platform || '-'} &nbsp;|&nbsp; <strong>Host:</strong> ${report.hostname || '-'}<br>
+     <strong>AI processes:</strong> ${report.total_ai_processes || 0} &nbsp;|&nbsp; 
+     <span class="risk-high">High: ${s.high || 0}</span> &nbsp; 
+     <span class="risk-medium">Medium: ${s.medium || 0}</span> &nbsp; 
+     Sensitive files: ${s.with_sensitive_files || 0}</p>`;
+
+  const tbody = document.querySelector('#results tbody');
+  tbody.innerHTML = '';
+  (report.findings || []).forEach(f => {
+    const sens = [];
+    if (f.sensitive?.camera) sens.push('CAM');
+    if (f.sensitive?.mic) sens.push('MIC');
+    if (f.sensitive?.files?.length) sens.push(`FILES(${f.sensitive.files.length})`);
+    const riskClass = f.meta?.risk === 'high' ? 'risk-high' : f.meta?.risk === 'medium' ? 'risk-medium' : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${f.pid}</td><td>${f.name}</td><td class="${riskClass}">${f.meta?.risk || '-'}</td><td>${f.open_files_count || 0}</td><td>${(f.connections || []).length}</td><td>${sens.join(' ') || '-'}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>
