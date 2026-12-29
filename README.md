@@ -6,8 +6,7 @@ Camera. Microphone. Files. Background processes. Network. Suspicious activity yo
 
 Local-first. No data leaves your machine. Built for the Vex ecosystem.
 
-**Live site:** [https://robinnnn0101-ship-it.github.io/vexhield/](https://robinnnn0101-ship-it.github.io/vexhield/) (enable Pages if needed — see below)
-
+**Live site:** [https://robinnnn0101-ship-it.github.io/vexhield/](https://robinnnn0101-ship-it.github.io/vexhield/) 
 ## What it does
 
 - Detects running AI apps & agents (ChatGPT, Claude, Cursor, Ollama, LM Studio, Copilot, local models, etc.)
